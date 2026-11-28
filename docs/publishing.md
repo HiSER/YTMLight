@@ -104,7 +104,7 @@ readability. This extension is not affiliated with YouTube or Google.
 Проверка архива:
 
 ```bash
-unzip -l dist/ytmlight-0.1.0.zip
+unzip -l dist/ytmlight-1.0.0.zip
 ```
 
 `manifest.json` должен быть в корне, без лишних `docs/`, `scripts/`, `dist/`.

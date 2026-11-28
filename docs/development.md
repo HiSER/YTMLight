@@ -1,5 +1,9 @@
 # Разработка
 
+> Для агентов: `check.py`, `build.py`, `make_icons.py`, git-операции и смена
+> версии выполняются только по явной команде пользователя. См.
+> [AGENTS.md](../AGENTS.md), раздел «Границы автономии».
+
 ## Что нужно
 
 - Chrome или Chromium-совместимый браузер (Chrome 105+, Edge, Brave, Arc).
@@ -125,7 +129,7 @@ python3 scripts/build.py
 `LICENSE`, `NOTICE` и `src/`. Проверить содержимое:
 
 ```bash
-unzip -l dist/ytmlight-0.1.0.zip
+unzip -l dist/ytmlight-1.0.0.zip
 ```
 
 `manifest.json` должен лежать в корне архива, а не во вложенной папке.

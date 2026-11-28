@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>YTMLight</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-enabled="true">
+    <main class="panel">
+      <header class="hero">
+        <img
+          class="logo"
+          src="icons/icon48.png"
+          alt=""
+          width="40"
+          height="40"
+        />
+        <div class="hero-text">
+          <h1>YTMLight</h1>
+          <p>Light theme for YouTube Music</p>
+          <p class="byline">by Artem Litvin (HiSER)</p>
+        </div>
+        <span class="version" id="version" aria-label="Version"></span>
+      </header>
+
+      <section class="row" aria-labelledby="enabled-label">
+        <div class="row-text">
+          <span class="row-title" id="enabled-label">Light theme</span>
+          <span class="row-hint">Turns off the forced dark palette</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabled" role="switch" />
+          <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        </label>
+      </section>
+
+      <section class="presets" aria-labelledby="preset-label">
+        <h2 class="section-title" id="preset-label">Palette</h2>
+        <div class="preset-grid" role="radiogroup" aria-labelledby="preset-label">
+          <label class="preset">
+            <input type="radio" name="preset" value="paper" />
+            <span class="swatch swatch-paper" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="preset-name">Paper</span>
+            <span class="preset-note">Pure white</span>
+          </label>
+
+          <label class="preset">
+            <input type="radio" name="preset" value="soft" />
+            <span class="swatch swatch-soft" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="preset-name">Soft</span>
+            <span class="preset-note">Grey, low glare</span>
+          </label>
+
+          <label class="preset">
+            <input type="radio" name="preset" value="warm" />
+            <span class="swatch swatch-warm" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <span class="preset-name">Warm</span>
+            <span class="preset-note">Beige paper</span>
+          </label>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="status" role="status">Changes apply instantly</span>
+        <span class="credit">DeepSeek powered</span>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

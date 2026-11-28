@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "YTMLight — Light theme for YouTube Music",
+  "version": "0.1.0",
+  "minimum_chrome_version": "105",
+  "description": "A calm, eye-friendly light theme for YouTube Music. Toggle it on, pick a palette, and the dark UI is gone.",
+  "icons": {
+    "16": "src/icons/icon16.png",
+    "32": "src/icons/icon32.png",
+    "48": "src/icons/icon48.png",
+    "128": "src/icons/icon128.png"
+  },
+  "action": {
+    "default_title": "YTMLight",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "src/icons/icon16.png",
+      "32": "src/icons/icon32.png",
+      "48": "src/icons/icon48.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "css": [
+        "src/css/00-tokens.css",
+        "src/css/10-theme.css",
+        "src/css/20-components.css"
+      ],
+      "js": ["src/content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

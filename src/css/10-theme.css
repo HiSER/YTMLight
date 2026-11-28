@@ -1,0 +1,362 @@
+/*!
+ * YTMLight — layer 2: YouTube Music variable mapping.
+ *
+ * YouTube Music ships a dark-only palette but keeps the theming in custom
+ * properties. We override those properties instead of repainting every
+ * component, so new UI that reuses the variables inherits the light theme
+ * automatically.
+ *
+ * Why !important:
+ *   Content-script CSS is injected at document_start, i.e. BEFORE the site's
+ *   stylesheet. Declaration order would otherwise let the site win on equal
+ *   specificity, so every theme declaration is marked important.
+ *
+ * Scope:
+ *   html:not([data-ytmlight="off"]) — the theme is on by default and is
+ *   switched off by adding data-ytmlight="off" (see content.js). This avoids a
+ *   dark flash on the very first paint.
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Page base
+ * ----------------------------------------------------------------------- */
+
+html:not([data-ytmlight="off"]) {
+  background-color: var(--ytml-bg) !important;
+}
+
+html:not([data-ytmlight="off"]) body {
+  background-color: var(--ytml-bg) !important;
+  color: var(--ytml-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. YT Music palette (--ytmusic-color-*)
+ *
+ * The palette is intentionally "inverted": white1 is text, black1..4 are
+ * surfaces. Only tokens that describe reading surfaces are flipped. Overlay
+ * tokens (artwork scrims, white text on album art) and static brand colors are
+ * restored below and stay dark/white.
+ * ----------------------------------------------------------------------- */
+
+html:not([data-ytmlight="off"]) {
+  --ytmusic-color-white1: var(--ytml-text) !important;
+  --ytmusic-color-grey2: var(--ytml-text-secondary) !important;
+  --ytmusic-color-grey3: var(--ytml-icon) !important;
+  --ytmusic-color-grey4: var(--ytml-text-disabled) !important;
+  --ytmusic-color-grey5: var(--ytml-icon-disabled) !important;
+  --ytmusic-color-black1: var(--ytml-surface) !important;
+  --ytmusic-color-black2: var(--ytml-bg-subtle) !important;
+  --ytmusic-color-black4: var(--ytml-bg) !important;
+  --ytmusic-color-lightred: var(--ytml-brand) !important;
+  --ytmusic-color-lightblue: var(--ytml-accent) !important;
+  --ytmusic-color-lightgreen: #1a7f37 !important;
+  --ytmusic-color-lightteal: #00696b !important;
+  --ytmusic-color-navyblue: #e8f0fe !important;
+  --ytmusic-color-white1-alpha10: rgba(0, 0, 0, 0.06) !important;
+  --ytmusic-color-white1-alpha15: rgba(0, 0, 0, 0.09) !important;
+  --ytmusic-color-white1-alpha20: rgba(0, 0, 0, 0.12) !important;
+  --ytmusic-color-white1-alpha25: rgba(0, 0, 0, 0.15) !important;
+  --ytmusic-color-white1-alpha30: rgba(0, 0, 0, 0.18) !important;
+  --ytmusic-color-white1-alpha50: rgba(0, 0, 0, 0.3) !important;
+  --ytmusic-color-white1-alpha70: rgba(0, 0, 0, 0.55) !important;
+  --ytmusic-color-white1-alpha95: rgba(0, 0, 0, 0.85) !important;
+  --ytmusic-color-mediumred: #c00000 !important;
+  --ytmusic-color-mediumred-alpha90: rgba(192, 0, 0, 0.9) !important;
+  --ytmusic-opalescence-dark-grey: var(--ytml-menu) !important;
+  --ytmusic-color-white-opacity-0-05: rgba(0, 0, 0, 0.04) !important;
+  --ytmusic-color-white-opacity-0-5: rgba(0, 0, 0, 0.5) !important;
+  --ytmusic-color-blue-1: var(--ytml-accent) !important;
+  --ytmusic-color-green-1: #1a7f37 !important;
+  --ytmusic-color-grey-4: var(--ytml-text-disabled) !important;
+  --ytmusic-white-5: var(--ytml-divider) !important;
+
+  /* Keep artwork/brand/static colors as they are. */
+  --ytmusic-static-brand-red: #f03 !important;
+  --ytmusic-static-brand-white: #ffffff !important;
+  --ytmusic-static-brand-black: #000000 !important;
+  --ytmusic-static-clear-black: rgba(0, 0, 0, 0) !important;
+  --ytmusic-static-ad-yellow: #fbc02d !important;
+  --ytmusic-overlay-background-light: rgba(0, 0, 0, 0.1) !important;
+  --ytmusic-overlay-background-medium: rgba(0, 0, 0, 0.6) !important;
+  --ytmusic-overlay-text-primary: #ffffff !important;
+  --ytmusic-overlay-text-secondary: var(--ytml-text-secondary) !important;
+  --ytmusic-overlay-text-disabled: rgba(255, 255, 255, 0.3) !important;
+  --ytmusic-overlay-button-primary: rgba(255, 255, 255, 0.3) !important;
+  --ytmusic-overlay-button-secondary: rgba(255, 255, 255, 0.1) !important;
+  --ytmusic-overlay-background-brand: rgba(192, 0, 0, 0.9) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. YT Music semantic theme (--ytmusic-*)
+ *
+ * Mirrors the site's "music-web-color-migration" block, translated to light.
+ * ----------------------------------------------------------------------- */
+
+html:not([data-ytmlight="off"]) {
+  --ytmusic-background: var(--ytml-bg) !important;
+  --ytmusic-background-overlay-background: var(--ytml-bg) !important;
+  --ytmusic-general-background-a: var(--ytml-bg-subtle) !important;
+  --ytmusic-general-background-b: var(--ytml-bg) !important;
+  --ytmusic-general-background-c: var(--ytml-bg) !important;
+  --ytmusic-brand-background-solid: var(--ytml-surface) !important;
+  --ytmusic-nav-bar: var(--ytml-nav) !important;
+  --ytmusic-detail-header: var(--ytml-bg) !important;
+  --ytmusic-player-bar-background: var(--ytml-player) !important;
+  --ytmusic-player-page-background: var(--ytml-bg) !important;
+  --ytmusic-search-background: var(--ytml-surface) !important;
+  --ytmusic-dropdown-background: var(--ytml-menu) !important;
+  --ytmusic-menu-popup-background: var(--ytml-menu) !important;
+  --ytmusic-dialog-background-color: var(--ytml-dialog) !important;
+  --ytmusic-footer-background: var(--ytml-bg-subtle) !important;
+  --ytmusic-alert-with-actions-background: var(--ytml-bg-subtle) !important;
+
+  --ytmusic-text-primary: var(--ytml-text) !important;
+  --ytmusic-text-secondary: var(--ytml-text-secondary) !important;
+  --ytmusic-text-disabled: var(--ytml-text-disabled) !important;
+  --ytmusic-text-primary-inverse: #ffffff !important;
+  --ytmusic-wordmark-text: var(--ytml-text) !important;
+  --ytmusic-inline-badge-color: var(--ytml-text-secondary) !important;
+  --ytmusic-two-column-browse-results-description-color: var(--ytml-text-secondary) !important;
+  --ytmusic-description-shelf-renderer-description-color: var(--ytml-text-secondary) !important;
+  --ytmusic-message-renderer-text-color: var(--ytml-text-secondary) !important;
+  --ytmusic-message-renderer-icon-color: var(--ytml-icon) !important;
+  --ytmusic-call-to-action-disclaimer: var(--ytml-text-secondary) !important;
+  --ytmusic-alert-with-actions-header-text: var(--ytml-text) !important;
+  --ytmusic-color-close-button: var(--ytml-text-secondary) !important;
+  --ytmusic-color-badge: var(--ytml-text-secondary) !important;
+
+  --ytmusic-icon-inactive: var(--ytml-icon) !important;
+  --ytmusic-icon-disabled: var(--ytml-icon-disabled) !important;
+  --ytmusic-inactive-tab: var(--ytml-text-secondary) !important;
+  --ytmusic-play-button-disabled-icon-color: var(--ytml-icon-disabled) !important;
+  --ytmusic-player-controls-button-disabled: var(--ytml-icon-disabled) !important;
+  --ytmusic-player-bar-disabled-secondary-color: var(--ytml-text-disabled) !important;
+  --ytmusic-player-bar-repeat-disabled: var(--ytml-text-disabled) !important;
+  --ytmusic-carousel-shelf-button-disabled: var(--ytml-icon-disabled) !important;
+  --ytmusic-setting-item-toggle-inactive-button: var(--ytml-icon) !important;
+  --ytmusic-setting-item-toggle-inactive-button-color-sampled: var(--ytml-text-secondary) !important;
+  --ytmusic-setting-item-toggle-inactive-bar: var(--ytml-text) !important;
+
+  --ytmusic-call-to-action: var(--ytml-accent) !important;
+  --ytmusic-themed-blue: var(--ytml-accent) !important;
+  --ytmusic-focus-active: var(--ytml-accent) !important;
+  --ytmusic-brand-link-text: var(--ytml-brand) !important;
+  --ytmusic-themed-green: #1a7f37 !important;
+  --ytmusic-setting-item-toggle-active: var(--ytml-accent) !important;
+  --ytmusic-search-suggestion-focus-active: var(--ytml-accent) !important;
+  --ytmusic-dropdown-error-color: var(--ytml-danger) !important;
+  --ytmusic-playback-progress-color: #e1002d !important;
+  --ytmusic-ad-indicator: #00696b !important;
+
+  --ytmusic-divider: var(--ytml-divider) !important;
+  --ytmusic-guide-divider: var(--ytml-divider) !important;
+  --ytmusic-color-input-border: var(--ytml-outline) !important;
+  --ytmusic-search-border: var(--ytml-outline) !important;
+  --ytmusic-dropdown-border-color: var(--ytml-divider) !important;
+  --ytmusic-confirm-dialog-outline: var(--ytml-divider) !important;
+  --ytmusic-navigation-button-outline-color: var(--ytml-outline) !important;
+  --ytmusic-outline-button-border-color: var(--ytml-outline) !important;
+  --ytmusic-shelf-bottom-button-border-color: var(--ytml-outline) !important;
+  --ytmusic-multiselect-form-item-border-color: var(--ytml-outline) !important;
+  --ytmusic-toggle-button-chip-border-color: var(--ytml-outline) !important;
+  --ytmusic-immersive-carousel-button-border: var(--ytml-outline) !important;
+  --ytmusic-search-bar-border-bauhaus: var(--ytml-outline) !important;
+  --ytmusic-guide-entry-focus-border: var(--ytml-text) !important;
+
+  --ytmusic-progress-container: var(--ytml-progress-track) !important;
+  --ytmusic-player-bar-container-color: var(--ytml-text-secondary) !important;
+  --ytmusic-player-bar-ink-color: var(--ytml-text) !important;
+  --ytmusic-play-pause-button-background: var(--ytml-text) !important;
+
+  --ytmusic-touch-response: var(--ytml-text) !important;
+  --ytmusic-ten-percent-layer: var(--ytml-hover) !important;
+  --ytmusic-badge-chip-background: var(--ytml-hover) !important;
+  --ytmusic-badge-chip-inactive-hover: var(--ytml-pressed) !important;
+  --ytmusic-explore-chip-background: var(--ytml-hover) !important;
+  --ytmusic-guide-hover: var(--ytml-hover) !important;
+  --ytmusic-guide-signin-promo-text-secondary: var(--ytml-text-secondary) !important;
+  --ytmusic-menu-renderer-button-hover-background: var(--ytml-hover) !important;
+  --ytmusic-dropdown-item-hover-background: var(--ytml-hover) !important;
+  --ytmusic-search-suggestion-focus-active-background: var(--ytml-hover) !important;
+  --ytmusic-multiselect-form-item-hover-background-color: var(--ytml-hover) !important;
+  --ytmusic-responsive-list-item-checked-background-bauhaus: var(--ytml-hover) !important;
+  --ytmusic-search-bar-background-bauhaus: var(--ytml-input) !important;
+  --ytmusic-search-box-text-secondary: var(--ytml-text-secondary) !important;
+  --ytmusic-search-suggestion-text-secondary: var(--ytml-text-secondary) !important;
+  --ytmusic-search-suggestion-icon-color: var(--ytml-icon) !important;
+
+  --ytmusic-horizontal-action-card-background: var(--ytml-surface) !important;
+  --ytmusic-multiselect-form-footer-background: var(--ytml-surface) !important;
+  --ytmusic-inverted-background: var(--ytml-text) !important;
+  --ytmusic-toggle-button-chip-active-background: var(--ytml-text) !important;
+  --ytmusic-responsive-header-primary-button-background: var(--ytml-text) !important;
+  --ytmusic-item-section-info-panel-overview-background: #e8f0fe !important;
+  --ytmusic-sticky-element-shadow-color: rgba(0, 0, 0, 0.12) !important;
+
+  /* Scrims stay black: they sit above artwork and video. */
+  --ytmusic-dialog-scrim-color: rgba(0, 0, 0, 0.55) !important;
+  --ytmusic-fullscreen-scrim-background: rgba(0, 0, 0, 0.5) !important;
+  --ytmusic-responsive-header-fullscreen-dialog-scrim: rgba(0, 0, 0, 0.5) !important;
+  --ytmusic-responsive-header-fullscreen-art-shadow: rgba(0, 0, 0, 0.35) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. YouTube shared baseline tokens (--yt-sys-color-baseline--*)
+ *
+ * Used by shared yt-* / paper components and by newer UI that is loaded at
+ * runtime. Values follow the site's own light baseline where it exists.
+ * Overlay-* tokens are deliberately untouched.
+ * ----------------------------------------------------------------------- */
+
+html:not([data-ytmlight="off"]) {
+  --yt-sys-color-baseline--base-background: var(--ytml-bg) !important;
+  --yt-sys-color-baseline--raised-background: var(--ytml-bg) !important;
+  --yt-sys-color-baseline--surface-container: var(--ytml-bg-subtle) !important;
+  --yt-sys-color-baseline--menu-background: var(--ytml-menu) !important;
+  --yt-sys-color-baseline--inverted-background: var(--ytml-text) !important;
+  --yt-sys-color-baseline--inverted-background-hover: #3f3f3f !important;
+  --yt-sys-color-baseline--additive-background: var(--ytml-hover) !important;
+  --yt-sys-color-baseline--outline: var(--ytml-divider) !important;
+  --yt-sys-color-baseline--outline-opaque: #e5e5e5 !important;
+  --yt-sys-color-baseline--outline-inverse-opaque: #3f3f3f !important;
+  --yt-sys-color-baseline--text-primary: var(--ytml-text) !important;
+  --yt-sys-color-baseline--text-secondary: var(--ytml-text-secondary) !important;
+  --yt-sys-color-baseline--text-disabled: var(--ytml-text-disabled) !important;
+  --yt-sys-color-baseline--text-primary-inverse: #ffffff !important;
+  --yt-sys-color-baseline--text-secondary-inverse: #aaaaaa !important;
+  --yt-sys-color-baseline--text-disabled-inverse: #717171 !important;
+  --yt-sys-color-baseline--call-to-action: var(--ytml-accent) !important;
+  --yt-sys-color-baseline--call-to-action-hover: var(--ytml-accent-hover) !important;
+  --yt-sys-color-baseline--suggested-action: #def1ff !important;
+  --yt-sys-color-baseline--suggested-action-hover: #dadfe6 !important;
+  --yt-sys-color-baseline--touch-response: var(--ytml-text) !important;
+  --yt-sys-color-baseline--wordmark-text: var(--ytml-text) !important;
+  --yt-sys-color-baseline--themed-overlay-background: rgba(255, 255, 255, 0.85) !important;
+  --yt-sys-color-baseline--frosted-glass-desktop: rgba(255, 255, 255, 0.9) !important;
+  --yt-sys-color-baseline--frosted-glass-mobile: rgba(255, 255, 255, 0.9) !important;
+  --yt-sys-color-baseline--mono-tonal-hover: rgba(0, 0, 0, 0.1) !important;
+  --yt-sys-color-baseline--mono-filled-hover: #272727 !important;
+  --yt-sys-color-baseline--state-mono-standard-hovered: rgba(0, 0, 0, 0.05) !important;
+  --yt-sys-color-baseline--state-mono-standard-pressed: rgba(0, 0, 0, 0.1) !important;
+  --yt-sys-color-baseline--button-chip-background-hover: rgba(0, 0, 0, 0.1) !important;
+  --yt-sys-color-baseline--tonal-background: rgba(0, 0, 0, 0.08) !important;
+  --yt-sys-color-baseline--tonal-rim: rgba(0, 0, 0, 0.05) !important;
+  --yt-sys-color-baseline--solid-background: #0f0f0f !important;
+  --yt-sys-color-baseline--solid-wash: rgba(255, 255, 255, 0.15) !important;
+  --yt-sys-color-baseline--static-white-background: #ffffff !important;
+  --yt-sys-color-baseline--static-brand-white: #ffffff !important;
+  --yt-sys-color-baseline--static-brand-black: #000000 !important;
+  --yt-sys-color-baseline--static-brand-red: #f03 !important;
+  --yt-sys-color-baseline--static-clear-black: rgba(0, 0, 0, 0) !important;
+  --yt-sys-color-baseline--static-clear-color: rgba(255, 255, 255, 0) !important;
+  --yt-sys-color-baseline--themed-green: #107516 !important;
+  --yt-sys-color-baseline--brand-red-contrast: #c30027 !important;
+  --yt-sys-color-baseline--error-indicator: #c30027 !important;
+  --yt-sys-color-baseline--text-error: #990412 !important;
+  --yt-sys-color-baseline--text-warning: #7c2900 !important;
+  --yt-sys-color-baseline--text-complete: #005917 !important;
+  --yt-sys-color-baseline--background-warning: #ffeacf !important;
+  --yt-sys-color-baseline--background-complete: #deffde !important;
+  --yt-sys-color-baseline--icon-warning: #be8800 !important;
+
+  --yt-deprecated-general-background-a: var(--ytml-bg-subtle) !important;
+  --yt-deprecated-general-background-b: var(--ytml-bg) !important;
+  --yt-deprecated-general-background-c: var(--ytml-bg) !important;
+  --yt-deprecated-paper-tab-ink: rgba(0, 0, 0, 0.3) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Paper components
+ * ----------------------------------------------------------------------- */
+
+html:not([data-ytmlight="off"]) {
+  --paper-input-container-color: var(--ytml-text-secondary) !important;
+  --paper-input-container-input-color: var(--ytml-text) !important;
+  --paper-input-container-focus-color: var(--ytml-accent) !important;
+  --paper-input-container-label-focus-color: var(--ytml-accent) !important;
+  --paper-input-container-underline-background: var(--ytml-outline) !important;
+  --paper-input-container-underline-color: var(--ytml-outline) !important;
+  --paper-input-container-underline-focus-color: var(--ytml-accent) !important;
+  --paper-listbox-background-color: var(--ytml-menu) !important;
+  --paper-dialog-background-color: var(--ytml-dialog) !important;
+  --paper-card-background-color: var(--ytml-bg) !important;
+  --paper-card-header-color: var(--ytml-text) !important;
+  --paper-checkbox-label-color: var(--ytml-text) !important;
+  --paper-checkbox-unchecked-color: var(--ytml-text-secondary) !important;
+  --paper-checkbox-unchecked-ink-color: var(--ytml-text-secondary) !important;
+  --paper-checkbox-checked-color: var(--ytml-accent) !important;
+  --paper-checkbox-checked-ink-color: var(--ytml-accent) !important;
+  --paper-checkbox-checkmark-color: #ffffff !important;
+  --paper-toggle-button-unchecked-bar-color: rgba(0, 0, 0, 0.35) !important;
+  --paper-toggle-button-unchecked-button-color: #ffffff !important;
+  --paper-toggle-button-checked-bar-color: var(--ytml-accent) !important;
+  --paper-toggle-button-checked-button-color: var(--ytml-accent) !important;
+  --paper-toast-background-color: #202124 !important;
+  --paper-toast-color: #ffffff !important;
+  --paper-spinner-color: var(--ytml-accent) !important;
+  --paper-progress-active-color: var(--ytml-accent) !important;
+  --paper-progress-container-color: var(--ytml-surface-strong) !important;
+  --paper-item-body-secondary-color: var(--ytml-text-secondary) !important;
+  --paper-button-ink-color: var(--ytml-text-secondary) !important;
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Context overrides: fullscreen player and artwork headers
+ *
+ * These areas really do sit on top of album art/video, so they need the
+ * original white-on-dark treatment even in the light theme.
+ * ----------------------------------------------------------------------- */
+
+html:not([data-ytmlight="off"]) [player-fullscreened] {
+  --ytmusic-text-primary: #ffffff !important;
+  --ytmusic-text-secondary: rgba(255, 255, 255, 0.72) !important;
+  --ytmusic-text-primary-inverse: #0f0f0f !important;
+  --ytmusic-icon-inactive: #ffffff !important;
+  --ytmusic-icon-disabled: rgba(255, 255, 255, 0.4) !important;
+  --ytmusic-overlay-text-secondary: rgba(255, 255, 255, 0.72) !important;
+  --ytmusic-progress-container: rgba(255, 255, 255, 0.3) !important;
+  --ytmusic-player-bar-container-color: #ffffff !important;
+  --ytmusic-player-bar-ink-color: #ffffff !important;
+  --ytmusic-play-pause-button-background: #ffffff !important;
+  --ytmusic-menu-renderer-button-hover-background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Immersive cards (search top result, featured artist cards) are a full-bleed
+ * artwork with white text in the original design. Restore white text inside
+ * the card; the action buttons stay light pills with dark labels via
+ * 20-components.css. */
+html:not([data-ytmlight="off"])
+  ytmusic-card-shelf-renderer:has(#background.immersive-background) {
+  --ytmusic-text-primary: #ffffff !important;
+  --ytmusic-text-secondary: rgba(255, 255, 255, 0.76) !important;
+  --ytmusic-overlay-text-secondary: rgba(255, 255, 255, 0.76) !important;
+}
+
+/* Immersive (artwork) headers: replace the dark wash with a light one so the
+ * global dark text stays readable. */
+html:not([data-ytmlight="off"])
+  ytmusic-immersive-header-renderer
+  .image
+  ~ .content-container-wrapper {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+html:not([data-ytmlight="off"])
+  ytmusic-immersive-header-renderer[is-description-expanded]
+  .image
+  ~ .content-container-wrapper {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+html:not([data-ytmlight="off"])
+  ytmusic-immersive-header-renderer
+  .image
+  ~ .content-container-wrapper
+  .gradient-container {
+  background: linear-gradient(
+    1turn,
+    var(--ytml-bg) 8.98%,
+    rgba(255, 255, 255, 0) 100%
+  ) !important;
+}

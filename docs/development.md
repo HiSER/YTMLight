@@ -129,7 +129,7 @@ python3 scripts/build.py
 `LICENSE`, `NOTICE` и `src/`. Проверить содержимое:
 
 ```bash
-unzip -l dist/ytmlight-1.0.0.zip
+unzip -l dist/ytmlight-1.0.1.zip
 ```
 
 `manifest.json` должен лежать в корне архива, а не во вложенной папке.

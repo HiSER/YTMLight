@@ -1112,19 +1112,46 @@ html:not([data-ytmlight="off"])
   border-color: var(--ytml-divider) !important;
 }
 
-/* Snackbars: the site uses a light snackbar, which has almost no contrast on a
- * white page. Use the conventional dark snackbar instead. */
+/* Snackbars in the light theme: light surface, dark text, border and shadow so
+ * they stay visible on a white page. */
 html:not([data-ytmlight="off"])
   ytmusic-notification-text-renderer:not([toast-style="TOAST_STYLE_GRADIENT"])
   #toast.ytmusic-notification-text-renderer {
-  background-color: #202124 !important;
-  color: #ffffff !important;
+  background-color: var(--ytml-menu) !important;
+  color: var(--ytml-text) !important;
+  border: 1px solid var(--ytml-divider) !important;
   box-shadow: var(--ytml-shadow) !important;
 }
 
 html:not([data-ytmlight="off"])
   tp-yt-paper-toast.yt-notification-action-renderer {
-  background-color: #202124 !important;
-  color: #ffffff !important;
+  background-color: var(--ytml-menu) !important;
+  color: var(--ytml-text) !important;
+  border-color: var(--ytml-divider) !important;
   box-shadow: var(--ytml-shadow) !important;
+}
+
+html:not([data-ytmlight="off"])
+  tp-yt-paper-toast.yt-notification-action-renderer
+  #text {
+  color: var(--ytml-text) !important;
+}
+
+html:not([data-ytmlight="off"])
+  tp-yt-paper-toast.yt-notification-action-renderer
+  #sub-text {
+  color: var(--ytml-text-secondary) !important;
+}
+
+html:not([data-ytmlight="off"])
+  tp-yt-paper-toast.yt-notification-action-renderer
+  yt-button-renderer {
+  --yt-button-color: var(--ytml-accent) !important;
+}
+
+html:not([data-ytmlight="off"])
+  tp-yt-paper-toast.yt-notification-action-renderer
+  yt-button-renderer#close-action-button {
+  --yt-button-color: var(--ytml-text) !important;
+  color: var(--ytml-text) !important;
 }

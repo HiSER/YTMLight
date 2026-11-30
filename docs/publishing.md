@@ -3,9 +3,10 @@
 ## Что понадобится
 
 - Аккаунт Google с включённой двухфакторной аутентификацией.
-- Единоразовый регистрационный взнос разработчика — **$5**.
-- Политика конфиденциальности (можно разместить на GitHub Pages или в
-  репозитории).
+- Единоразовый регистрационный взнос разработчика: актуальная сумма
+  показывается при регистрации в Dashboard.
+- Публичная политика конфиденциальности: исходный текст в
+  [privacy.md](privacy.md), перед публикацией нужен доступный пользователям URL.
 - Скриншоты и иконки в требуемых размерах.
 - Собранный ZIP: `python3 scripts/build.py`.
 
@@ -21,9 +22,11 @@
 | Категория | «Инструменты» или «Внешний вид» |
 | Язык | английский для магазина; русский можно добавить вторым |
 
-Скриншоты должны показывать реальный интерфейс music.youtube.com с включённой
-темой. Не используйте чужие обложки/аватары; лучше взять публичные
-нейтральные страницы (Explore, альбом без личных данных).
+Скриншоты должны показывать реальную работу расширения. Для публикации
+подготовьте кадры без личных данных и с правами на используемые изображения;
+не выдавайте локальный тестовый стенд за интерфейс YouTube Music.
+Требования к изображениям сверены с
+[официальной документацией Chrome](https://developer.chrome.com/docs/webstore/images).
 
 ## Приватность и разрешения
 
@@ -40,6 +43,13 @@
 
 > YTMLight injects a stylesheet into YouTube Music to override the site's
 > dark-only color tokens. It does not read or transmit page content.
+
+Для `storage`: сохраняются только включение темы, палитра и служебная
+очередь этих настроек; кэш первого кадра также записывается в localStorage
+сайта. Chrome может синхронизировать настройки через Google, если пользователь
+включил синхронизацию браузера. Отдельной передачи данных расширением нет.
+Заполняйте поля по
+[инструкции Privacy practices](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy).
 
 Single purpose:
 
@@ -80,9 +90,9 @@ eyes during long listening sessions. YTMLight adds a real light theme built on
 the site's own design tokens, so text, icons, menus, and the player stay
 consistent.
 
-• Three palettes: Paper (white), Soft (grey, low glare), Warm (beige paper)
+• Three palettes: Paper (pearl & iris), Soft (sage & teal), Warm (sand & clay)
 • Instant on/off switch — no page reload needed
-• Settings sync across Chrome profiles via chrome.storage.sync
+• Settings sync across devices when Chrome sync is enabled
 • No tracking, no network requests, no remote code
 • Only one permission: storage
 
@@ -92,7 +102,7 @@ readability. This extension is not affiliated with YouTube or Google.
 
 ## Сборка и загрузка
 
-1. Поднять версию в `manifest.json`.
+1. По отдельной команде владельца поднять версию в `manifest.json`.
 2. Обновить `CHANGELOG.md`.
 3. `python3 scripts/check.py`.
 4. `python3 scripts/build.py`.
@@ -104,7 +114,7 @@ readability. This extension is not affiliated with YouTube or Google.
 Проверка архива:
 
 ```bash
-unzip -l dist/ytmlight-1.0.1.zip
+unzip -l dist/ytmlight-1.1.0.zip
 ```
 
 `manifest.json` должен быть в корне, без лишних `docs/`, `scripts/`, `dist/`.
@@ -113,7 +123,7 @@ unzip -l dist/ytmlight-1.0.1.zip
 
 ## Сроки и ревью
 
-- Первая проверка обычно занимает от нескольких часов до нескольких дней.
+- Срок проверки не гарантирован; ориентируйтесь на статус в Dashboard.
 - Частые причины отклонения:
   - несоответствие описания функциональности;
   - отсутствие политики конфиденциальности при доступе к сайту;

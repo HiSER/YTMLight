@@ -14,27 +14,27 @@
  * ======================================================================= */
 
 html:not([data-ytmlight="off"]) {
-  scrollbar-color: rgba(0, 0, 0, 0.28) transparent;
+  scrollbar-color: var(--ytml-outline-solid) transparent !important;
 }
 
 html:not([data-ytmlight="off"]) ::selection {
-  background-color: var(--ytml-selection);
-  color: inherit;
+  background-color: var(--ytml-selection) !important;
+  color: inherit !important;
 }
 
 html:not([data-ytmlight="off"]) ::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.28);
-  background-clip: content-box;
-  border: 3px solid transparent;
-  border-radius: 999px;
+  background-color: var(--ytml-outline-solid) !important;
+  background-clip: content-box !important;
+  border: 3px solid transparent !important;
+  border-radius: 999px !important;
 }
 
 html:not([data-ytmlight="off"]) ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.45);
+  background-color: var(--ytml-icon) !important;
 }
 
 html:not([data-ytmlight="off"]) ::-webkit-scrollbar-track {
-  background-color: transparent;
+  background-color: transparent !important;
 }
 
 /* ==========================================================================
@@ -76,7 +76,7 @@ html:not([data-ytmlight="off"])
 html:not([data-ytmlight="off"])
   :is(yt-button-renderer, ytmusic-toggle-button-renderer)[is-icon-button]:not(.style-overlay):hover {
   background-color: var(--ytml-hover) !important;
-  border-radius: 50%;
+  border-radius: 50% !important;
 }
 
 /* Primary / payment: blue fill with white label. */
@@ -96,7 +96,7 @@ html:not([data-ytmlight="off"])
   color: var(--ytml-text-disabled) !important;
 }
 
-/* Mono tonal (secondary pill) and mono filled (emphasised pill). */
+/* Mono tonal uses a tinted surface; mono filled uses the palette accent. */
 html:not([data-ytmlight="off"])
   :is(yt-button-renderer, ytmusic-toggle-button-renderer).style-mono-tonal[is-paper-button] {
   --yt-button-color: var(--ytml-text) !important;
@@ -112,13 +112,13 @@ html:not([data-ytmlight="off"])
 html:not([data-ytmlight="off"])
   :is(yt-button-renderer, ytmusic-toggle-button-renderer).style-mono-filled[is-paper-button] {
   --yt-button-color: #ffffff !important;
-  background-color: var(--ytml-text) !important;
+  background-color: var(--ytml-accent) !important;
   color: #ffffff !important;
 }
 
 html:not([data-ytmlight="off"])
   :is(yt-button-renderer, ytmusic-toggle-button-renderer).style-mono-filled[is-paper-button]:hover {
-  background-color: #3f3f3f !important;
+  background-color: var(--ytml-accent-hover) !important;
 }
 
 /* Outlined / text variants. */
@@ -175,7 +175,7 @@ html:not([data-ytmlight="off"])
 
 html:not([data-ytmlight="off"])
   :is(yt-button-renderer, ytmusic-toggle-button-renderer).style-suggested-action[is-paper-button] {
-  background-color: #def1ff !important;
+  background-color: var(--ytml-accent-soft) !important;
   color: var(--ytml-accent) !important;
 }
 
@@ -184,17 +184,17 @@ html:not([data-ytmlight="off"])
   color: var(--ytml-text-secondary) !important;
 }
 
-/* These two were literally "dark text on a white button". On a light page a
- * white button disappears, so invert them. */
+/* Primary artwork/header buttons were dark text on white. Use the palette
+ * accent and an inverse label to distinguish them from secondary surfaces. */
 html:not([data-ytmlight="off"])
   :is(yt-button-renderer, ytmusic-toggle-button-renderer).style-dark-on-white,
 html:not([data-ytmlight="off"])
   yt-button-renderer.watch-button.ytmusic-card-shelf-renderer,
 html:not([data-ytmlight="off"])
   yt-button-renderer.style-dark-on-white.yt-unlimited-page-header-renderer {
-  --yt-button-background-color: var(--ytml-text) !important;
+  --yt-button-background-color: var(--ytml-accent) !important;
   --yt-button-color: #ffffff !important;
-  background-color: var(--ytml-text) !important;
+  background-color: var(--ytml-accent) !important;
   color: #ffffff !important;
 }
 
@@ -210,7 +210,7 @@ html:not([data-ytmlight="off"]) .ytSpecButtonShapeNextOutline {
 
 /* Inline "filled" primary action in the playlist create/edit form. */
 html:not([data-ytmlight="off"]) .submit-button.ytmusic-playlist-form {
-  background-color: var(--ytml-text) !important;
+  background-color: var(--ytml-accent) !important;
   color: #ffffff !important;
 }
 
@@ -249,17 +249,17 @@ html:not([data-ytmlight="off"])
 html:not([data-ytmlight="off"])
   ytmusic-chip-cloud-chip-renderer:not([chip-style="STYLE_TRANSPARENT"])[is-selected]
   a.ytmusic-chip-cloud-chip-renderer {
-  --yt-endpoint-color: #ffffff !important;
-  --yt-endpoint-hover-color: #ffffff !important;
-  --yt-endpoint-visited-color: #ffffff !important;
-  background: var(--ytml-text) !important;
-  color: #ffffff !important;
+  --yt-endpoint-color: var(--ytml-accent) !important;
+  --yt-endpoint-hover-color: var(--ytml-accent) !important;
+  --yt-endpoint-visited-color: var(--ytml-accent) !important;
+  background: var(--ytml-accent-soft) !important;
+  color: var(--ytml-accent) !important;
 }
 
 html:not([data-ytmlight="off"])
   ytmusic-chip-cloud-chip-renderer:not([chip-style="STYLE_TRANSPARENT"])[is-selected]
   a.ytmusic-chip-cloud-chip-renderer:hover {
-  background: #3f3f3f !important;
+  background: var(--ytml-accent-soft-hover) !important;
 }
 
 /* ==========================================================================
@@ -270,7 +270,7 @@ html:not([data-ytmlight="off"])
  * light variant, so invert the image while rotating the hue back: white text
  * becomes dark, the red play mark stays red. */
 html:not([data-ytmlight="off"]) ytmusic-logo img.logo {
-  filter: invert(1) hue-rotate(180deg);
+  filter: invert(1) hue-rotate(180deg) !important;
 }
 
 /* The guide (hamburger) icon is hard-coded to #f1f1f1, unlike the other nav
@@ -281,22 +281,35 @@ html:not([data-ytmlight="off"]) #guide-button yt-icon {
   fill: var(--ytml-text) !important;
 }
 
-/* Active guide row and pressed paper items used translucent white. */
+/* Active guide rows used the same translucent fill as hover. A solid tonal
+ * surface keeps the current section distinct from a pointer hover. */
 html:not([data-ytmlight="off"])
   ytmusic-guide-entry-renderer[active]
-  tp-yt-paper-item.ytmusic-guide-entry-renderer,
+  tp-yt-paper-item.ytmusic-guide-entry-renderer {
+  background-color: var(--ytml-accent-soft) !important;
+}
+
+/* Pressed guide rows used translucent white. */
 html:not([data-ytmlight="off"])
   tp-yt-paper-item.ytmusic-guide-entry-renderer:active {
-  background-color: var(--ytml-hover) !important;
+  background-color: var(--ytml-pressed) !important;
 }
 
 /* Guide hover play button is a white circle with a dark icon; invert it. */
 html:not([data-ytmlight="off"])
   ytmusic-guide-entry-renderer:not([is-primary])
   #play-button.ytmusic-guide-entry-renderer {
-  background-color: var(--ytml-text) !important;
+  background-color: var(--ytml-accent) !important;
   --iron-icon-fill-color: #ffffff !important;
   --ytmusic-play-button-guide-icon-color: #ffffff !important;
+}
+
+/* A focused guide play button otherwise becomes transparent with white fill. */
+html:not([data-ytmlight="off"])
+  ytmusic-guide-entry-renderer:not([is-primary])
+  #play-button.ytmusic-guide-entry-renderer:focus-visible {
+  outline: 2px solid var(--ytml-accent) !important;
+  outline-offset: 2px !important;
 }
 
 /* ==========================================================================
@@ -329,7 +342,7 @@ html:not([data-ytmlight="off"])
   ytmusic-browse-response:has(.background-gradient)
   ytmusic-fullbleed-thumbnail-renderer,
 html:not([data-ytmlight="off"]) ytmusic-player-page .background-thumbnail {
-  opacity: 0.22 !important;
+  opacity: 0.08 !important;
 }
 
 /* The player container is #606060 when no frame is painted (before playback,
@@ -469,7 +482,7 @@ html:not([data-ytmlight="off"]) ytmusic-tabs .tab.ytmusic-tabs {
 html:not([data-ytmlight="off"]) ytmusic-tabs .tab.selected.ytmusic-tabs,
 html:not([data-ytmlight="off"]) ytmusic-tabs.iron-selected .tab.ytmusic-tabs {
   color: var(--ytml-text) !important;
-  border-bottom-color: var(--ytml-text) !important;
+  border-bottom-color: var(--ytml-accent) !important;
 }
 
 html:not([data-ytmlight="off"]) ytmusic-tabs .tab-container.ytmusic-tabs {
@@ -491,7 +504,7 @@ html:not([data-ytmlight="off"]) ytmusic-player-bar {
 /* Seek-preview time tooltip: #212121 background with a text color that is now
  * dark, which made the time unreadable. */
 html:not([data-ytmlight="off"]) #hover-time-info.ytmusic-player-bar {
-  background-color: var(--ytml-text) !important;
+  background-color: var(--ytml-accent) !important;
   color: #ffffff !important;
 }
 
@@ -504,14 +517,14 @@ html:not([data-ytmlight="off"])
   ytmusic-player-controls:not([player-fullscreened])
   yt-icon-button:hover {
   background-color: var(--ytml-hover) !important;
-  border-radius: 50%;
+  border-radius: 50% !important;
 }
 
 html:not([data-ytmlight="off"])
   ytmusic-player-controls[player-fullscreened]
   yt-icon-button:hover {
   background-color: rgba(255, 255, 255, 0.2) !important;
-  border-radius: 50%;
+  border-radius: 50% !important;
 }
 
 /* Disabled play button used translucent white. */
@@ -617,6 +630,19 @@ html:not([data-ytmlight="off"]) ytd-commentbox .footer-alert-message,
 html:not([data-ytmlight="off"]) ytd-comments-header-renderer #red-commenting-text,
 html:not([data-ytmlight="off"])
   #contenteditable-textarea.ytd-commentbox[aria-label]:empty::before {
+  color: var(--ytml-text-secondary) !important;
+}
+
+/* Timestamp links keep their own #aaa endpoint tokens, independently of the
+ * parent's color. Translation actions also hard-code #aaa. */
+html:not([data-ytmlight="off"]) #published-time-text.ytd-comment-view-model,
+html:not([data-ytmlight="off"]) #published-time-text.ytd-comment-renderer {
+  --yt-endpoint-color: var(--ytml-text-secondary) !important;
+  --yt-endpoint-hover-color: var(--ytml-accent) !important;
+  --yt-endpoint-visited-color: var(--ytml-text-secondary) !important;
+}
+
+html:not([data-ytmlight="off"]) .translate-button.ytd-comment-view-model {
   color: var(--ytml-text-secondary) !important;
 }
 
@@ -921,7 +947,7 @@ html:not([data-ytmlight="off"])
 
 html:not([data-ytmlight="off"])
   tp-yt-paper-tabs.ytmusic-playlist-form {
-  --paper-tabs-selection-bar-color: var(--ytml-text) !important;
+  --paper-tabs-selection-bar-color: var(--ytml-accent) !important;
 }
 
 /* Desktop settings dialog: the selected sidebar item and the divider between
@@ -933,8 +959,8 @@ html:not([data-ytmlight="off"])
 
 html:not([data-ytmlight="off"])
   .category-menu-item.iron-selected.ytmusic-settings-page {
-  background: var(--ytml-surface-strong) !important;
-  color: var(--ytml-text) !important;
+  background: var(--ytml-accent-soft) !important;
+  color: var(--ytml-accent) !important;
 }
 
 html:not([data-ytmlight="off"])
@@ -945,6 +971,13 @@ html:not([data-ytmlight="off"])
 html:not([data-ytmlight="off"])
   ytmusic-setting-category-collection-renderer.ytmusic-settings-page {
   border-left-color: var(--ytml-divider) !important;
+}
+
+/* Setting rows hard-code #4e4e4e separators independently of --ytmusic-divider. */
+html:not([data-ytmlight="off"])
+  .items.ytmusic-setting-category-collection-renderer
+  > .ytmusic-setting-category-collection-renderer {
+  border-bottom-color: var(--ytml-divider) !important;
 }
 
 /* Settings "select" control hard-codes a #4e4e4e dropdown. */
@@ -998,7 +1031,7 @@ html:not([data-ytmlight="off"])
 
 /* yt-interaction ripple fill is white by default. */
 html:not([data-ytmlight="off"]) .fill.yt-interaction {
-  background-color: var(--ytml-text) !important;
+  background-color: var(--ytml-accent) !important;
 }
 
 /* AV (Song/Video) toggle: the container and the inactive side were #212121,
@@ -1154,4 +1187,122 @@ html:not([data-ytmlight="off"])
   yt-button-renderer#close-action-button {
   --yt-button-color: var(--ytml-text) !important;
   color: var(--ytml-text) !important;
+}
+
+/* The library's history shortcut inherits the hard-coded #f1f1f1 endpoint. */
+html:not([data-ytmlight="off"]) ytmusic-nav-bar #history-link,
+html:not([data-ytmlight="off"]) ytmusic-nav-bar #history-link yt-icon {
+  color: var(--ytml-icon) !important;
+  fill: var(--ytml-icon) !important;
+}
+
+/* Shuffle-all uses an inline #1d1d1d badge behind an otherwise dark icon.
+ * This is a generated UI badge, not album artwork. */
+html:not([data-ytmlight="off"])
+  ytmusic-icon-badge-renderer.thumbnail.ytmusic-responsive-list-item-renderer {
+  background-color: var(--ytml-accent-soft) !important;
+}
+
+/* Underlined dropdowns hard-code #aaa for their floating labels. Keep error
+ * labels on the site's semantic error color. */
+html:not([data-ytmlight="off"])
+  ytmusic-dropdown-renderer[dropdown-style="underline"]:not([has-error])
+  label {
+  color: var(--ytml-text-secondary) !important;
+}
+
+/* The new Collaborate list item is #f1f1f1, independent of semantic tokens. */
+html:not([data-ytmlight="off"])
+  ytmusic-playlist-form .ytListItemViewModelHost,
+html:not([data-ytmlight="off"])
+  ytmusic-playlist-form .ytListItemViewModelTitle {
+  color: var(--ytml-text) !important;
+}
+
+/* New shared switches use a black knob and white active track. Scope this
+ * correction to the playlist form inspected in Chrome. */
+html:not([data-ytmlight="off"])
+  ytmusic-playlist-form .ytSwitchShapeTrack {
+  background-color: var(--ytml-icon-disabled) !important;
+}
+
+html:not([data-ytmlight="off"])
+  ytmusic-playlist-form .ytSwitchShapeTrackActive {
+  background-color: var(--ytml-accent) !important;
+}
+
+html:not([data-ytmlight="off"])
+  ytmusic-playlist-form .ytSwitchShapeKnob {
+  background-color: var(--ytml-on-accent) !important;
+}
+
+html:not([data-ytmlight="off"])
+  ytmusic-playlist-form .ytSwitchButtonViewModelButton:focus-visible {
+  outline: 2px solid var(--ytml-accent) !important;
+  outline-offset: 3px !important;
+}
+
+/* New call-to-action buttons hard-code #3ea6ff, #65b8ff and #263850.
+ * Those dark-theme blues have insufficient contrast on reading surfaces.
+ * Overlay variants retain the site's artwork treatment. */
+html:not([data-ytmlight="off"])
+  .ytSpecButtonShapeNextCallToAction.ytSpecButtonShapeNextFilled {
+  color: var(--ytml-on-accent) !important;
+  background-color: var(--ytml-accent) !important;
+}
+
+html:not([data-ytmlight="off"])
+  .ytSpecButtonShapeNextCallToAction.ytSpecButtonShapeNextFilled:hover {
+  background-color: var(--ytml-accent-hover) !important;
+}
+
+html:not([data-ytmlight="off"])
+  :is(.ytSpecButtonShapeNextCallToAction, .ytSpecButtonShapeNextCallToActionInverse):is(
+    .ytSpecButtonShapeNextText,
+    .ytSpecButtonShapeNextOutline,
+    .ytSpecButtonShapeNextTonal,
+    .ytSpecButtonShapeNextFocused
+  ) {
+  color: var(--ytml-accent) !important;
+  border-color: var(--ytml-outline) !important;
+}
+
+html:not([data-ytmlight="off"])
+  .ytSpecButtonShapeNextCallToAction.ytSpecButtonShapeNextTonal {
+  background-color: var(--ytml-accent-soft) !important;
+}
+
+html:not([data-ytmlight="off"])
+  :is(.ytSpecButtonShapeNextCallToAction, .ytSpecButtonShapeNextCallToActionInverse):hover:not(
+    .ytSpecButtonShapeNextFilled
+  ) {
+  background-color: var(--ytml-accent-soft-hover) !important;
+}
+
+/* Mono text/outline buttons ignore the white context tokens above artwork.
+ * Restore white icons/labels for Mix, overflow and fullscreen reactions.
+ * Filled/tonal buttons retain dark labels on their light pill surfaces. */
+html:not([data-ytmlight="off"])
+  ytmusic-card-shelf-renderer:has(#background.immersive-background)
+  .ytSpecButtonShapeNextMono:is(.ytSpecButtonShapeNextText, .ytSpecButtonShapeNextOutline),
+html:not([data-ytmlight="off"])
+  [player-fullscreened]
+  .ytSpecButtonShapeNextMono:is(.ytSpecButtonShapeNextText, .ytSpecButtonShapeNextOutline) {
+  color: var(--ytml-on-accent) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+html:not([data-ytmlight="off"])
+  ytmusic-card-shelf-renderer:has(#background.immersive-background)
+  .ytSpecButtonShapeNextMono:is(.ytSpecButtonShapeNextText, .ytSpecButtonShapeNextOutline):hover,
+html:not([data-ytmlight="off"])
+  [player-fullscreened]
+  .ytSpecButtonShapeNextMono:is(.ytSpecButtonShapeNextText, .ytSpecButtonShapeNextOutline):hover {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* The fullscreen bar is explicitly transparent. White controls disappear
+ * over bright covers, so provide a local scrim only behind the toolbar. */
+html:not([data-ytmlight="off"]) ytmusic-player-bar[player-fullscreened] {
+  background-color: rgba(12, 8, 20, 0.68) !important;
 }

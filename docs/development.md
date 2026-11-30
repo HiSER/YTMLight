@@ -9,7 +9,9 @@
 - Chrome или Chromium-совместимый браузер (Chrome 105+, Edge, Brave, Arc).
   Версия 105 нужна из-за CSS `:has()`; более старые версии получат тему без
   части точечных фиксов.
-- Python 3 — только для `scripts/*.py`. Node, npm и сборщики не нужны.
+- Python 3.10+ — для служебных скриптов и тестов валидатора.
+- Node.js 18+ — только для регрессионных тестов JavaScript. npm и сборщик
+  не нужны; расширение работает без Node.
 - Аккаунт Google — только для проверки залогиненного интерфейса и публикации.
 
 ## Загрузка расширения
@@ -31,7 +33,7 @@ Popup обновляется отдельно: закрыть и открыть 
 
 ```bash
 # 1. правки CSS/JS
-# 2. проверка ссылок и синтаксиса
+# 2. проверка манифеста, ссылок и ограничений CSS/runtime
 python3 scripts/check.py
 # 3. обновить расширение в chrome://extensions
 # 4. перезагрузить вкладку music.youtube.com
@@ -41,7 +43,7 @@ python3 scripts/check.py
 переменные в консоли:
 
 ```js
-document.documentElement.style.setProperty('--ytmusic-background', '#fff')
+document.documentElement.style.setProperty('--ytmusic-background', '#fff', 'important')
 ```
 
 Но итоговая правка всё равно должна попасть в CSS-файл.
@@ -85,8 +87,9 @@ chrome.storage.local.get(console.log)
 chrome.storage.sync.clear()
 ```
 
-Если sync и local расходятся, источник истины — sync. При ошибке sync
-используется local.
+Если sync и local расходятся, обычная резервная копия не перекрывает sync.
+Исключение — ещё не синхронизированные правки `ytmlightPendingSyncV1`.
+Политика конфликтов и повторной записи описана в `architecture.md`.
 
 ### Тёмная вспышка
 
@@ -96,7 +99,29 @@ chrome.storage.sync.clear()
 2. Проверьте, что тема не выключена (`data-ytmlight="off"`).
 3. Убедитесь, что `content.js` стоит в `content_scripts.js` с
    `run_at: "document_start"`.
-4. Очистите кэш: `chrome://extensions` → Обновить, затем hard reload.
+4. При необходимости удалите только `ytmlight:settings:v1` из localStorage
+   сайта в DevTools. Обновление расширения само по себе этот кэш не удаляет.
+
+## Автоматические тесты
+
+Запускать только по явной команде пользователя:
+
+```bash
+python3 scripts/check.py
+node --test tests/runtime.test.cjs
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+JS-тесты исполняют runtime-файлы в Node VM с моделью `chrome.storage` и
+минимальным DOM. Они проверяют ошибки чтения, квоты записи, перезагрузку,
+два клиента, сброс, гонки и откат popup. Python-тесты проверяют контраст
+и отклонение испорченных пакетов во временной директории. Личные данные
+Chrome не используются.
+
+Для проверки реального DOM popup в Chrome есть `python3 tests/browser_preview.py`.
+Маршрут `/tests/popup-preview` использует исходный popup с отдельным тестовым
+хранилищем. Он не читает настройки установленного расширения. Подробности —
+`testing.md`.
 
 ## Иконки
 
@@ -129,7 +154,7 @@ python3 scripts/build.py
 `LICENSE`, `NOTICE` и `src/`. Проверить содержимое:
 
 ```bash
-unzip -l dist/ytmlight-1.0.1.zip
+unzip -l dist/ytmlight-1.1.0.zip
 ```
 
 `manifest.json` должен лежать в корне архива, а не во вложенной папке.

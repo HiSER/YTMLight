@@ -52,7 +52,7 @@ html:not([data-ytmlight="off"]) {
   --ytmusic-color-lightblue: var(--ytml-accent) !important;
   --ytmusic-color-lightgreen: #1a7f37 !important;
   --ytmusic-color-lightteal: #00696b !important;
-  --ytmusic-color-navyblue: #e8f0fe !important;
+  --ytmusic-color-navyblue: var(--ytml-accent-soft) !important;
   --ytmusic-color-white1-alpha10: rgba(0, 0, 0, 0.06) !important;
   --ytmusic-color-white1-alpha15: rgba(0, 0, 0, 0.09) !important;
   --ytmusic-color-white1-alpha20: rgba(0, 0, 0, 0.12) !important;
@@ -146,7 +146,7 @@ html:not([data-ytmlight="off"]) {
   --ytmusic-setting-item-toggle-active: var(--ytml-accent) !important;
   --ytmusic-search-suggestion-focus-active: var(--ytml-accent) !important;
   --ytmusic-dropdown-error-color: var(--ytml-danger) !important;
-  --ytmusic-playback-progress-color: #e1002d !important;
+  --ytmusic-playback-progress-color: var(--ytml-accent) !important;
   --ytmusic-ad-indicator: #00696b !important;
 
   --ytmusic-divider: var(--ytml-divider) !important;
@@ -162,14 +162,14 @@ html:not([data-ytmlight="off"]) {
   --ytmusic-toggle-button-chip-border-color: var(--ytml-outline) !important;
   --ytmusic-immersive-carousel-button-border: var(--ytml-outline) !important;
   --ytmusic-search-bar-border-bauhaus: var(--ytml-outline) !important;
-  --ytmusic-guide-entry-focus-border: var(--ytml-text) !important;
+  --ytmusic-guide-entry-focus-border: var(--ytml-accent) !important;
 
   --ytmusic-progress-container: var(--ytml-progress-track) !important;
   --ytmusic-player-bar-container-color: var(--ytml-text-secondary) !important;
   --ytmusic-player-bar-ink-color: var(--ytml-text) !important;
-  --ytmusic-play-pause-button-background: var(--ytml-text) !important;
+  --ytmusic-play-pause-button-background: var(--ytml-accent) !important;
 
-  --ytmusic-touch-response: var(--ytml-text) !important;
+  --ytmusic-touch-response: var(--ytml-accent) !important;
   --ytmusic-ten-percent-layer: var(--ytml-hover) !important;
   --ytmusic-badge-chip-background: var(--ytml-hover) !important;
   --ytmusic-badge-chip-inactive-hover: var(--ytml-pressed) !important;
@@ -189,13 +189,13 @@ html:not([data-ytmlight="off"]) {
   --ytmusic-horizontal-action-card-background: var(--ytml-surface) !important;
   --ytmusic-multiselect-form-footer-background: var(--ytml-surface) !important;
   --ytmusic-inverted-background: var(--ytml-text) !important;
-  --ytmusic-toggle-button-chip-active-background: var(--ytml-text) !important;
-  --ytmusic-responsive-header-primary-button-background: var(--ytml-text) !important;
-  --ytmusic-item-section-info-panel-overview-background: #e8f0fe !important;
+  --ytmusic-toggle-button-chip-active-background: var(--ytml-accent) !important;
+  --ytmusic-responsive-header-primary-button-background: var(--ytml-accent) !important;
+  --ytmusic-item-section-info-panel-overview-background: var(--ytml-accent-soft) !important;
   --ytmusic-sticky-element-shadow-color: rgba(0, 0, 0, 0.12) !important;
 
   /* Scrims stay black: they sit above artwork and video. */
-  --ytmusic-dialog-scrim-color: rgba(0, 0, 0, 0.55) !important;
+  --ytmusic-dialog-scrim-color: var(--ytml-scrim) !important;
   --ytmusic-fullscreen-scrim-background: rgba(0, 0, 0, 0.5) !important;
   --ytmusic-responsive-header-fullscreen-dialog-scrim: rgba(0, 0, 0, 0.5) !important;
   --ytmusic-responsive-header-fullscreen-art-shadow: rgba(0, 0, 0, 0.35) !important;
@@ -218,7 +218,7 @@ html:not([data-ytmlight="off"]) {
   --yt-sys-color-baseline--inverted-background-hover: #3f3f3f !important;
   --yt-sys-color-baseline--additive-background: var(--ytml-hover) !important;
   --yt-sys-color-baseline--outline: var(--ytml-divider) !important;
-  --yt-sys-color-baseline--outline-opaque: #e5e5e5 !important;
+  --yt-sys-color-baseline--outline-opaque: var(--ytml-outline-solid) !important;
   --yt-sys-color-baseline--outline-inverse-opaque: #3f3f3f !important;
   --yt-sys-color-baseline--text-primary: var(--ytml-text) !important;
   --yt-sys-color-baseline--text-secondary: var(--ytml-text-secondary) !important;
@@ -228,21 +228,21 @@ html:not([data-ytmlight="off"]) {
   --yt-sys-color-baseline--text-disabled-inverse: #717171 !important;
   --yt-sys-color-baseline--call-to-action: var(--ytml-accent) !important;
   --yt-sys-color-baseline--call-to-action-hover: var(--ytml-accent-hover) !important;
-  --yt-sys-color-baseline--suggested-action: #def1ff !important;
-  --yt-sys-color-baseline--suggested-action-hover: #dadfe6 !important;
-  --yt-sys-color-baseline--touch-response: var(--ytml-text) !important;
+  --yt-sys-color-baseline--suggested-action: var(--ytml-accent-soft) !important;
+  --yt-sys-color-baseline--suggested-action-hover: var(--ytml-accent-soft-hover) !important;
+  --yt-sys-color-baseline--touch-response: var(--ytml-accent) !important;
   --yt-sys-color-baseline--wordmark-text: var(--ytml-text) !important;
   --yt-sys-color-baseline--themed-overlay-background: rgba(255, 255, 255, 0.85) !important;
   --yt-sys-color-baseline--frosted-glass-desktop: rgba(255, 255, 255, 0.9) !important;
   --yt-sys-color-baseline--frosted-glass-mobile: rgba(255, 255, 255, 0.9) !important;
   --yt-sys-color-baseline--mono-tonal-hover: rgba(0, 0, 0, 0.1) !important;
-  --yt-sys-color-baseline--mono-filled-hover: #272727 !important;
+  --yt-sys-color-baseline--mono-filled-hover: var(--ytml-accent-hover) !important;
   --yt-sys-color-baseline--state-mono-standard-hovered: rgba(0, 0, 0, 0.05) !important;
   --yt-sys-color-baseline--state-mono-standard-pressed: rgba(0, 0, 0, 0.1) !important;
   --yt-sys-color-baseline--button-chip-background-hover: rgba(0, 0, 0, 0.1) !important;
   --yt-sys-color-baseline--tonal-background: rgba(0, 0, 0, 0.08) !important;
   --yt-sys-color-baseline--tonal-rim: rgba(0, 0, 0, 0.05) !important;
-  --yt-sys-color-baseline--solid-background: #0f0f0f !important;
+  --yt-sys-color-baseline--solid-background: var(--ytml-accent) !important;
   --yt-sys-color-baseline--solid-wash: rgba(255, 255, 255, 0.15) !important;
   --yt-sys-color-baseline--static-white-background: #ffffff !important;
   --yt-sys-color-baseline--static-brand-white: #ffffff !important;
@@ -292,8 +292,8 @@ html:not([data-ytmlight="off"]) {
   --paper-toggle-button-unchecked-button-color: #ffffff !important;
   --paper-toggle-button-checked-bar-color: var(--ytml-accent) !important;
   --paper-toggle-button-checked-button-color: var(--ytml-accent) !important;
-  --paper-toast-background-color: #202124 !important;
-  --paper-toast-color: #ffffff !important;
+  --paper-toast-background-color: var(--ytml-menu) !important;
+  --paper-toast-color: var(--ytml-text) !important;
   --paper-spinner-color: var(--ytml-accent) !important;
   --paper-progress-active-color: var(--ytml-accent) !important;
   --paper-progress-container-color: var(--ytml-surface-strong) !important;
@@ -307,6 +307,14 @@ html:not([data-ytmlight="off"]) {
  * These areas really do sit on top of album art/video, so they need the
  * original white-on-dark treatment even in the light theme.
  * ----------------------------------------------------------------------- */
+
+/* Album index buttons sit on the reading surface rather than a thumbnail.
+ * The site writes their white icon color inline, so override it locally. */
+html:not([data-ytmlight="off"])
+  ytmusic-responsive-list-item-renderer[is-album-detail-page][has-index]
+  ytmusic-play-button-renderer {
+  --ytmusic-play-button-icon-color: var(--ytml-accent) !important;
+}
 
 html:not([data-ytmlight="off"]) [player-fullscreened] {
   --ytmusic-text-primary: #ffffff !important;
@@ -339,14 +347,14 @@ html:not([data-ytmlight="off"])
   ytmusic-immersive-header-renderer
   .image
   ~ .content-container-wrapper {
-  background-color: rgba(255, 255, 255, 0.82) !important;
+  background-color: var(--ytml-artwork-wash) !important;
 }
 
 html:not([data-ytmlight="off"])
   ytmusic-immersive-header-renderer[is-description-expanded]
   .image
   ~ .content-container-wrapper {
-  background-color: rgba(255, 255, 255, 0.92) !important;
+  background-color: var(--ytml-artwork-wash-strong) !important;
 }
 
 html:not([data-ytmlight="off"])

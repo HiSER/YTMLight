@@ -30,7 +30,7 @@
           <span class="row-hint">Turns off the forced dark palette</span>
         </div>
         <label class="switch">
-          <input type="checkbox" id="enabled" role="switch" />
+          <input type="checkbox" id="enabled" role="switch" aria-labelledby="enabled-label" disabled />
           <span class="track" aria-hidden="true"><span class="thumb"></span></span>
         </label>
       </section>
@@ -39,30 +39,30 @@
         <h2 class="section-title" id="preset-label">Palette</h2>
         <div class="preset-grid" role="radiogroup" aria-labelledby="preset-label">
           <label class="preset">
-            <input type="radio" name="preset" value="paper" />
+            <input type="radio" name="preset" value="paper" disabled />
             <span class="swatch swatch-paper" aria-hidden="true">
               <span></span><span></span><span></span>
             </span>
             <span class="preset-name">Paper</span>
-            <span class="preset-note">Pure white</span>
+            <span class="preset-note">Iris &amp; pearl</span>
           </label>
 
           <label class="preset">
-            <input type="radio" name="preset" value="soft" />
+            <input type="radio" name="preset" value="soft" disabled />
             <span class="swatch swatch-soft" aria-hidden="true">
               <span></span><span></span><span></span>
             </span>
             <span class="preset-name">Soft</span>
-            <span class="preset-note">Grey, low glare</span>
+            <span class="preset-note">Sage &amp; teal</span>
           </label>
 
           <label class="preset">
-            <input type="radio" name="preset" value="warm" />
+            <input type="radio" name="preset" value="warm" disabled />
             <span class="swatch swatch-warm" aria-hidden="true">
               <span></span><span></span><span></span>
             </span>
             <span class="preset-name">Warm</span>
-            <span class="preset-note">Beige paper</span>
+            <span class="preset-note">Sand &amp; clay</span>
           </label>
         </div>
       </section>
@@ -74,6 +74,7 @@
       </footer>
     </main>
 
+    <script src="settings.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

@@ -1,152 +1,85 @@
-/**
- * YTMLight popup controller.
- *
- * Storage strategy matches content.js: chrome.storage.sync is the source of
- * truth, chrome.storage.local is the fallback. Everything is callback-based so
- * the popup works on older Chromium builds too.
- */
-
+/** Popup controller; shared storage policy lives in settings.js. */
 (() => {
   "use strict";
 
-  const DEFAULTS = Object.freeze({ enabled: true, preset: "paper" });
-  const PRESETS = new Set(["paper", "soft", "warm"]);
-  const STATUS_DEFAULT = "Changes apply instantly";
-  const STATUS_SAVED = "Applied to open tabs";
-
-  const storage = globalThis.chrome && chrome.storage;
-  const elements = {
-    enabled: document.getElementById("enabled"),
-    presets: Array.from(document.querySelectorAll('input[name="preset"]')),
-    status: document.getElementById("status"),
-    version: document.getElementById("version"),
-  };
-
+  const { DEFAULTS, create } = globalThis.YTMLightSettings;
+  const store = create();
+  const enabled = document.getElementById("enabled");
+  const presets = Array.from(document.querySelectorAll('input[name="preset"]'));
+  const status = document.getElementById("status");
+  const controls = [enabled, ...presets];
+  let current = DEFAULTS;
+  let busy = true;
+  let revision = 0;
   let statusTimer = 0;
 
-  function normalize(value) {
-    const source = value && typeof value === "object" ? value : {};
-    return {
-      enabled:
-        typeof source.enabled === "boolean" ? source.enabled : DEFAULTS.enabled,
-      preset: PRESETS.has(source.preset) ? source.preset : DEFAULTS.preset,
-    };
-  }
-
-  function readArea(area, done) {
-    if (!area) {
-      done(null);
-      return;
-    }
-    area.get(DEFAULTS, (value) => {
-      const error = chrome.runtime.lastError;
-      done(error ? null : normalize(value));
-    });
-  }
-
-  function loadSettings(done) {
-    if (!storage) {
-      done(DEFAULTS);
-      return;
-    }
-    readArea(storage.sync, (synced) => {
-      if (synced) {
-        done(synced);
-        return;
-      }
-      readArea(storage.local, (local) => done(local || DEFAULTS));
-    });
-  }
-
-  function writeArea(area, value, done) {
-    if (!area) {
-      done(false);
-      return;
-    }
-    area.set(value, () => {
-      done(!chrome.runtime.lastError);
-    });
-  }
-
-  function saveSettings(patch) {
-    writeArea(storage && storage.sync, patch, (ok) => {
-      if (ok) {
-        setStatus(STATUS_SAVED);
-        return;
-      }
-      writeArea(storage && storage.local, patch, (localOk) => {
-        setStatus(
-          localOk ? "Saved locally for this browser" : "Could not save settings"
-        );
-      });
-    });
-  }
-
-  function setStatus(text) {
-    if (!elements.status) return;
-    elements.status.textContent = text;
-    window.clearTimeout(statusTimer);
-    if (text === STATUS_DEFAULT) return;
-    statusTimer = window.setTimeout(() => {
-      elements.status.textContent = STATUS_DEFAULT;
-    }, 1600);
+  function setBusy(value) {
+    busy = value;
+    for (const control of controls) control.disabled = value;
+    document.body.setAttribute("aria-busy", String(value));
   }
 
   function render(settings) {
-    if (elements.enabled) elements.enabled.checked = settings.enabled;
+    current = settings;
+    enabled.checked = settings.enabled;
     document.body.dataset.enabled = String(settings.enabled);
+    document.body.dataset.preset = settings.preset;
+    for (const input of presets) input.checked = input.value === settings.preset;
+  }
 
-    for (const input of elements.presets) {
-      input.checked = input.value === settings.preset;
+  function setStatus(text, error = false) {
+    window.clearTimeout(statusTimer);
+    status.textContent = text;
+    status.dataset.error = String(error);
+    if (!error) {
+      statusTimer = window.setTimeout(() => {
+        status.textContent = "Changes apply instantly";
+      }, 2400);
     }
   }
 
-  function currentPatch() {
-    const selected = elements.presets.find((input) => input.checked);
-    return {
-      enabled: elements.enabled ? elements.enabled.checked : DEFAULTS.enabled,
-      preset: selected ? selected.value : DEFAULTS.preset,
-    };
-  }
-
-  // Initial render.
-  loadSettings((settings) => render(settings));
-
-  if (elements.enabled) {
-    elements.enabled.addEventListener("change", () => {
-      const patch = { enabled: elements.enabled.checked };
-      document.body.dataset.enabled = String(patch.enabled);
-      saveSettings(patch);
+  function refresh() {
+    const requested = ++revision;
+    store.load((state) => {
+      if (requested !== revision || busy) return;
+      if (state) render(state.settings);
     });
   }
 
-  for (const input of elements.presets) {
+  function save(patch) {
+    if (busy) return;
+    ++revision;
+    setBusy(true);
+    store.save(patch, current, (result) => {
+      render(result.ok ? result.settings : current);
+      setBusy(false);
+      setStatus(
+        result.ok
+          ? result.source === "sync" ? "Settings saved" : "Saved locally · sync pending"
+          : "Could not save. Please try again.",
+        !result.ok
+      );
+      refresh();
+    });
+  }
+
+  setBusy(true);
+  store.subscribe(() => { if (!busy) refresh(); });
+  store.load((state) => {
+    render(state ? state.settings : DEFAULTS);
+    setBusy(false);
+    if (!state) setStatus("Storage unavailable. Please try again.", true);
+  });
+
+  enabled.addEventListener("change", () => save({ enabled: enabled.checked }));
+  for (const input of presets) {
     input.addEventListener("change", () => {
-      if (!input.checked) return;
-
-      // Picking a palette is a clear signal that the user wants the theme on.
-      if (elements.enabled && !elements.enabled.checked) {
-        elements.enabled.checked = true;
-        document.body.dataset.enabled = "true";
-      }
-      saveSettings(currentPatch());
+      if (input.checked) save({ enabled: true, preset: input.value });
     });
   }
 
-  try {
-    if (elements.version && globalThis.chrome && chrome.runtime) {
-      elements.version.textContent = "v" + chrome.runtime.getManifest().version;
-    }
-  } catch {
-    /* Preview outside the extension: no manifest available. */
-  }
-
-  // Keep multiple popup windows in sync.
-  if (storage && storage.onChanged) {
-    storage.onChanged.addListener((changes, areaName) => {
-      if (areaName !== "sync" && areaName !== "local") return;
-      if (!("enabled" in changes) && !("preset" in changes)) return;
-      loadSettings((settings) => render(settings));
-    });
+  const version = document.getElementById("version");
+  if (globalThis.chrome && chrome.runtime && chrome.runtime.getManifest) {
+    version.textContent = "v" + chrome.runtime.getManifest().version;
   }
 })();

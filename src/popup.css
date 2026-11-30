@@ -3,15 +3,14 @@
 :root {
   color-scheme: light;
 
-  --ui-bg: #ffffff;
-  --ui-surface: #f4f5f7;
-  --ui-surface-strong: #e8eaee;
-  --ui-text: #14161a;
-  --ui-text-secondary: #5c626c;
-  --ui-divider: rgba(15, 23, 42, 0.12);
-  --ui-accent: #065fd4;
-  --ui-accent-soft: rgba(6, 95, 212, 0.12);
-  --ui-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
+  --ui-bg: #f8f7fc;
+  --ui-surface: #eeeaf7;
+  --ui-surface-strong: #e3dcf3;
+  --ui-text: #29243b;
+  --ui-text-secondary: #625a76;
+  --ui-divider: rgba(82, 61, 119, 0.16);
+  --ui-accent: #6746a3;
+  --ui-accent-soft: #e9e0f8;
 }
 
 * {
@@ -258,27 +257,27 @@ body {
 }
 
 .swatch-paper {
-  background: #ffffff;
+  background: #f8f7fc;
 }
 
 .swatch-paper span {
-  background: #d9dde3;
+  background: #6746a3;
 }
 
 .swatch-soft {
-  background: #f5f6f8;
+  background: #f3f8f7;
 }
 
 .swatch-soft span {
-  background: #c9cfd8;
+  background: #176b59;
 }
 
 .swatch-warm {
-  background: #faf6ee;
+  background: #fcf7f0;
 }
 
 .swatch-warm span {
-  background: #d8cbb6;
+  background: #a34729;
 }
 
 .preset-name {
@@ -322,8 +321,30 @@ body[data-enabled="false"] .dot {
   background: #9aa1ab;
 }
 
-body[data-enabled="false"] .presets {
-  opacity: 0.55;
+/* Palette cards remain actionable while the theme is off. */
+body[data-enabled="false"] .preset:has(input:checked) {
+  border-color: var(--ui-divider);
+  background: var(--ui-bg);
+}
+
+/* Keep long failure messages readable alongside the attribution. */
+#status {
+  flex: 1;
+  min-width: 0;
+}
+
+#status[data-error="true"] {
+  color: #b02f49;
+}
+
+body[data-preset="soft"] {
+  --ui-accent: #176b59;
+  --ui-accent-soft: #d9eee5;
+}
+
+body[data-preset="warm"] {
+  --ui-accent: #a34729;
+  --ui-accent-soft: #f7e3d5;
 }
 
 @media (prefers-reduced-motion: reduce) {

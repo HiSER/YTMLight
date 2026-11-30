@@ -1,5 +1,7 @@
 # YTMLight
 
+Текущая версия: **1.1.0**.
+
 Светлая тема для [YouTube Music](https://music.youtube.com) — спокойная, без
 тёмного фона и без «выжигающих» белых пятен. Расширение для Chrome (Manifest
 V3), которое переопределяет палитру сайта через его же CSS-переменные.
@@ -13,9 +15,9 @@ V3), которое переопределяет палитру сайта че�
 - Светлая тема для всех основных страниц: главная, Explore, поиск, альбомы,
   плейлисты, исполнители, настройки, страница плеера.
 - Три палитры:
-  - **Paper** — чистый белый фон, максимальная читаемость;
-  - **Soft** — светло-серый, меньше бликов и перепадов яркости;
-  - **Warm** — тёплая бумага, минимум синего света.
+  - **Paper** — жемчужные поверхности и лиловые акценты;
+  - **Soft** — светлый шалфей и глубокая бирюза;
+  - **Warm** — песочные поверхности и терракотовые акценты.
 - Переключатель в popup: тема применяется на открытых вкладках сразу, без
   перезагрузки.
 - Настройки синхронизируются между браузерами через `chrome.storage.sync`.
@@ -40,9 +42,9 @@ V3), которое переопределяет палитру сайта че�
 
 | Пресет | Фон | Поверхность | Текст | Акцент |
 | --- | --- | --- | --- | --- |
-| Paper | `#ffffff` | `#f1f1f1` | `#0f0f0f` | `#065fd4` |
-| Soft | `#f5f6f8` | `#e7eaef` | `#14161a` | `#0b57a4` |
-| Warm | `#faf6ee` | `#ece5d8` | `#2b2721` | `#0b57a4` |
+| Paper | `#f8f7fc` | `#eeeaf7` | `#29243b` | `#6746a3` |
+| Soft | `#f3f8f7` | `#e6f0ed` | `#203c35` | `#176b59` |
+| Warm | `#fcf7f0` | `#f4e9dd` | `#443126` | `#a34729` |
 
 Токены лежат в `src/css/00-tokens.css`, маппинг на переменные сайта — в
 `src/css/10-theme.css`.
@@ -55,8 +57,9 @@ YouTube-слой (`--yt-sys-color-baseline--*`). Расширение не пе�
 элемент, а подменяет значения этих переменных. Поэтому новые компоненты,
 которые используют те же токены, получают светлую тему автоматически.
 
-Контентный скрипт ставит атрибуты на `<html>` до первой отрисовки, поэтому
-тёмная вспышка при загрузке отсутствует. Подробности —
+Контентный скрипт применяет кэш настроек на `document_start`, затем
+согласует его с хранилищем расширения. При недоступном или устаревшем кэше
+возможен краткий переход к актуальной палитре. Подробности —
 [docs/architecture.md](docs/architecture.md) и [docs/theming.md](docs/theming.md).
 
 ## Приватность
@@ -66,14 +69,20 @@ YouTube-слой (`--yt-sys-color-baseline--*`). Расширение не пе�
 - Настройки хранятся в `chrome.storage` и (как кэш) в `localStorage` сайта
   music.youtube.com.
 
+Подробности — [политика конфиденциальности](docs/privacy.md), включая
+синхронизацию средствами Chrome и доступность кэша скриптам сайта.
+
 ## Разработка
 
-Зависимостей нет, нужен только Python 3 для служебных скриптов.
+Зависимостей расширения нет. Для служебных скриптов нужен Python 3.10+,
+для регрессионных тестов JavaScript — Node.js 18+.
 
 ```bash
 python3 scripts/check.py      # проверка манифеста, ссылок и CSS
 python3 scripts/make_icons.py # генерация иконок из кода
 python3 scripts/build.py      # dist/ytmlight-<version>.zip для магазина
+node --test tests/runtime.test.cjs
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 - [docs/development.md](docs/development.md) — загрузка, отладка, версии.
@@ -87,12 +96,13 @@ python3 scripts/build.py      # dist/ytmlight-<version>.zip для магази�
 manifest.json
 LICENSE / NOTICE
 src/
-  content.js
+  settings.js / content.js
   popup.html / popup.css / popup.js
   css/00-tokens.css / 10-theme.css / 20-components.css
   icons/icon16|32|48|128.png
 scripts/  make_icons.py / check.py / build.py
 docs/     architecture, theming, development, testing, publishing
+tests/    runtime.test.cjs, test_validation.py
 ```
 
 ## Ограничения
@@ -105,10 +115,7 @@ docs/     architecture, theming, development, testing, publishing
 
 ## Авторство
 
-Автор проекта и правообладатель: **Artem Litvin (HiSER)**.
-
-Код расширения создан с **DeepSeek** — **DeepSeek powered**. Идея, требования,
-тестирование и финальные решения — Artem Litvin (HiSER).
+Код расширения создан с **DeepSeek** + **Сodex**.
 
 ## Лицензия
 

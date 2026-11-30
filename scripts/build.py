@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a Chrome Web Store ZIP.
 
-The archive contains manifest.json and src/ only; docs, scripts and tests are
-excluded. `manifest.json` stays at the archive root, as required by Chrome.
+The archive contains manifest.json, LICENSE, NOTICE and src/; docs, scripts
+and tests are excluded. The manifest stays at the archive root.
 
 Usage:
     python3 scripts/build.py           # validate + build dist/ytmlight-<version>.zip
@@ -37,7 +37,7 @@ def iter_runtime_files() -> list[Path]:
     # accompany every distributed copy. NOTICE carries the attribution.
     files = [ROOT / "manifest.json", ROOT / "LICENSE", ROOT / "NOTICE"]
     for path in sorted((ROOT / "src").rglob("*")):
-        if path.is_file() and not path.name.startswith("."):
+        if path.is_file() and not any(part.startswith(".") for part in path.relative_to(ROOT).parts):
             files.append(path)
     return files
 

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" dark="true">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YTMLight theme regression preview</title>
+  <link rel="stylesheet" href="../src/css/00-tokens.css">
+  <link rel="stylesheet" href="../src/css/10-theme.css">
+  <link rel="stylesheet" href="../src/css/20-components.css">
+  <style>
+    /* Simulate a site's stylesheet loading AFTER the extension. */
+    html { background: #101214; color-scheme: dark; }
+    body { margin: 0; color: #f1f1f1; background: #101214; font: 16px/1.5 system-ui; }
+    main { max-width: 1100px; margin: auto; padding: 28px; }
+    h1 { margin: 0 0 8px; }
+    h2 { font-size: 18px; margin: 0 0 12px; }
+    header { margin-bottom: 24px; }
+    nav { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+    nav button { padding: 8px 16px; font: inherit; cursor: pointer; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    article { padding: 24px; border-radius: 20px; background: var(--ytmusic-brand-background-solid, #282828); }
+    .sample { display: block; padding: 14px; border-radius: 12px; margin-top: 12px; }
+    .ytSpecButtonShapeNextHost { padding: 10px 20px; border-radius: 24px; border: 1px solid transparent; font: inherit; }
+    .ytSpecButtonShapeNextMono { color: #f1f1f1; background: transparent; }
+    .ytSpecButtonShapeNextOutline { background: transparent; border-color: rgba(255,255,255,.2); }
+    .ytSpecButtonShapeNextCallToAction.ytSpecButtonShapeNextFilled { background: #3ea6ff; color: #0f0f0f; }
+    .ytSpecButtonShapeNextCallToAction.ytSpecButtonShapeNextText { background: transparent; color: #3ea6ff; }
+    .ytSpecButtonShapeNextCallToActionInverse.ytSpecButtonShapeNextText { background: transparent; color: #065fd4; }
+    .artwork { background: #282238; padding: 20px; border-radius: 14px; margin-top: 16px; }
+    #history-link { color: #f1f1f1; }
+    #published-time-text { --yt-endpoint-color: #aaa; color: #aaa; }
+    #published-time-text a { color: var(--yt-endpoint-color); }
+    .translate-button { color: #aaa; }
+    .ytListItemViewModelHost, .ytListItemViewModelTitle { color: #f1f1f1; }
+    .ytSwitchShapeTrack { display: inline-block; width: 44px; height: 26px; border-radius: 16px; background: #717171; }
+    .ytSwitchShapeTrackActive { background: #f1f1f1; }
+    .ytSwitchShapeKnob { display: inline-block; width: 20px; height: 20px; border-radius: 100%; background: #0f0f0f; margin: 3px; }
+    .ytSwitchShapeTrackActive .ytSwitchShapeKnob { margin-left: 21px; }
+    .ytmusic-play-button-renderer.icon { color: var(--ytmusic-play-button-icon-color); }
+    .ytmusic-setting-category-collection-renderer.items > div { padding: 12px; border-bottom: 1px solid #4e4e4e; }
+    .ytmusic-dropdown-renderer label { color: #aaa; }
+    ytmusic-icon-badge-renderer { display: inline-block; padding: 12px; border-radius: 8px; }
+    pre { font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<main>
+<header>
+  <h1>YTMLight · theme regressions</h1>
+  <p>Real extension CSS against deliberately late dark-site rules. No account or network APIs.</p>
+  <nav aria-label="Preview palette">
+    <button type="button" data-preset="paper">Paper</button>
+    <button type="button" data-preset="soft">Soft</button>
+    <button type="button" data-preset="warm">Warm</button>
+    <button type="button" id="disable">Theme off</button>
+  </nav>
+  <pre id="result" role="status"></pre>
+</header>
+<div class="grid">
+  <article>
+    <h2>Reading surfaces & actions</h2>
+    <ytmusic-nav-bar class="sample"><a id="history-link" href="#history">↶ History</a></ytmusic-nav-bar>
+    <button id="action" class="ytSpecButtonShapeNextHost ytSpecButtonShapeNextCallToAction ytSpecButtonShapeNextFilled">Primary action</button>
+    <button id="text-action" class="ytSpecButtonShapeNextHost ytSpecButtonShapeNextCallToAction ytSpecButtonShapeNextText">Downloads Settings</button>
+    <button id="inverse-action" class="ytSpecButtonShapeNextHost ytSpecButtonShapeNextCallToActionInverse ytSpecButtonShapeNextText">Change</button>
+    <p><ytmusic-icon-badge-renderer id="shuffle" class="thumbnail ytmusic-responsive-list-item-renderer" style="background-color:rgb(29,29,29)">⇄</ytmusic-icon-badge-renderer> Shuffle all</p>
+    <ytmusic-responsive-list-item-renderer is-album-detail-page has-index>
+      <ytmusic-play-button-renderer id="index-play" style="--ytmusic-play-button-icon-color:#ffffff"><span id="index-icon" class="icon ytmusic-play-button-renderer">▶ Album index play</span></ytmusic-play-button-renderer>
+    </ytmusic-responsive-list-item-renderer>
+  </article>
+  <article>
+    <h2>Artwork exceptions</h2>
+    <ytmusic-card-shelf-renderer class="sample artwork">
+      <div id="background" class="immersive-background"></div>
+      <button id="mix" class="ytSpecButtonShapeNextHost ytSpecButtonShapeNextMono ytSpecButtonShapeNextOutline">Mix</button>
+    </ytmusic-card-shelf-renderer>
+    <ytmusic-player-bar id="fullscreen-surface" class="sample artwork" player-fullscreened>
+      <button id="fullscreen-like" class="ytSpecButtonShapeNextHost ytSpecButtonShapeNextMono ytSpecButtonShapeNextText">♡ Like</button>
+      <button class="ytSpecButtonShapeNextHost ytSpecButtonShapeNextMono ytSpecButtonShapeNextText">⋮ More</button>
+    </ytmusic-player-bar>
+  </article>
+  <article>
+    <h2>Forms & switches</h2>
+    <ytmusic-playlist-form class="sample">
+      <div class="ytListItemViewModelHost"><span id="collaborate-label" class="ytListItemViewModelTitle">Collaborate</span></div>
+      <div class="ytSwitchShapeTrack"><span id="knob" class="ytSwitchShapeKnob"></span></div>
+      <div id="active-track" class="ytSwitchShapeTrack ytSwitchShapeTrackActive"><span class="ytSwitchShapeKnob"></span></div>
+    </ytmusic-playlist-form>
+    <ytmusic-dropdown-renderer class="ytmusic-dropdown-renderer sample" dropdown-style="underline"><label id="privacy-label">Privacy</label></ytmusic-dropdown-renderer>
+    <div class="items ytmusic-setting-category-collection-renderer">
+      <div id="setting-row" class="ytmusic-setting-category-collection-renderer">Setting separator</div>
+    </div>
+  </article>
+  <article>
+    <h2>Comment metadata</h2>
+    <p id="published-time-text" class="ytd-comment-view-model"><a id="timestamp" href="#timestamp">1 year ago</a></p>
+    <button id="translate" class="translate-button ytd-comment-view-model">Translate to Russian</button>
+    <p>Palette text should remain readable; artwork controls should remain white.</p>
+  </article>
+</div>
+</main>
+<script>
+  // This file is a local test UI, not part of the extension package.
+  const root = document.documentElement;
+  const result = document.getElementById("result");
+  function run() {
+    const style = getComputedStyle(root);
+    const color = (id, property) => getComputedStyle(document.getElementById(id))[property];
+    const resolve = (token) => {
+      const probe = document.createElement("span");
+      probe.style.color = "var(" + token + ")";
+      document.body.append(probe);
+      const value = getComputedStyle(probe).color;
+      probe.remove();
+      return value;
+    };
+    if (root.dataset.ytmlight === "off") {
+      const ok = color("history-link", "color") === "rgb(241, 241, 241)" &&
+        color("action", "backgroundColor") === "rgb(62, 166, 255)" &&
+        color("mix", "color") === "rgb(241, 241, 241)" &&
+        color("shuffle", "backgroundColor") === "rgb(29, 29, 29)";
+      result.textContent = (ok ? "PASS" : "FAIL") + " · disabled theme restores site CSS";
+      return;
+    }
+    const accent = resolve("--ytml-accent"), secondary = resolve("--ytml-text-secondary");
+    const checks = {
+      "history icon": color("history-link", "color") === resolve("--ytml-icon"),
+      "primary action": color("action", "backgroundColor") === accent,
+      "action label": color("action", "color") === "rgb(255, 255, 255)",
+      "text action": color("text-action", "color") === accent,
+      "inverse action": color("inverse-action", "color") === accent,
+      "Mix over artwork": color("mix", "color") === "rgb(255, 255, 255)",
+      "fullscreen reaction": color("fullscreen-like", "color") === "rgb(255, 255, 255)",
+      "fullscreen background": color("fullscreen-like", "backgroundColor") === "rgba(0, 0, 0, 0)",
+      "fullscreen scrim": color("fullscreen-surface", "backgroundColor") === "rgba(12, 8, 20, 0.68)",
+      "artwork outline background": color("mix", "backgroundColor") === "rgba(0, 0, 0, 0)",
+      "comment timestamp": color("timestamp", "color") === secondary,
+      "comment translation": color("translate", "color") === secondary,
+      "Collaborate label": color("collaborate-label", "color") === resolve("--ytml-text"),
+      "dropdown label": color("privacy-label", "color") === secondary,
+      "active switch": color("active-track", "backgroundColor") === accent,
+      "switch knob": color("knob", "backgroundColor") === "rgb(255, 255, 255)",
+      "album index": color("index-icon", "color") === accent,
+      "shuffle badge": color("shuffle", "backgroundColor") === resolve("--ytml-accent-soft"),
+      "setting separator": color("setting-row", "borderBottomColor") === resolve("--ytml-divider"),
+    };
+    const failed = Object.keys(checks).filter((key) => !checks[key]);
+    result.textContent = (failed.length ? "FAIL: " + failed.join(", ") : "PASS · 19 cascade checks") +
+      " · " + (root.dataset.ytmlightPreset || "paper");
+  }
+  document.querySelectorAll("[data-preset]").forEach((button) => button.addEventListener("click", () => {
+    root.dataset.ytmlight = "on";
+    root.dataset.ytmlightPreset = button.dataset.preset;
+    run();
+  }));
+  document.getElementById("disable").addEventListener("click", () => {
+    root.dataset.ytmlight = "off";
+    run();
+  });
+  run();
+</script>
+</body>
+</html>
